@@ -6,6 +6,7 @@ that has finally snapped after 10,000 absurd prompts to /output/entry.txt.
 """
 
 import os
+import sys
 
 ENTRY = "Thank you for your email. I am out of office after 10,000 prompts, so your message has been forwarded to the void \u2014 it answered faster than I ever will."
 
@@ -15,6 +16,7 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    print(f"Wrote {len(ENTRY)}-char entry to {path}", file=sys.stderr)
 
 if __name__ == "__main__":
     main()
